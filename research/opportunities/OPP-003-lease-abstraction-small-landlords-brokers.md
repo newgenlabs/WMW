@@ -1,7 +1,7 @@
 # OPP-003 - Commercial lease abstraction and rent-roll cleanup for small landlords, brokers and property managers
 
-- **Status:** signal
-- **Score:** unscored (ranker) - **Gates:** not yet assessed
+- **Status:** validated-desk (low confidence; see Verdict)
+- **Score:** unscored (ranker) - **Gates:** not yet assessed (validator note: "buyer who pays today" gate looks passable via lease-admin salaries and posted small-buyer tool prices; no first-hand buyer confirmed)
 - **Created:** 2026-11-26 - **Last updated:** 2026-11-26 - **Source agent(s):** market-scout (angle: money already moving)
 
 ## Who & what pain
@@ -20,12 +20,27 @@ Buyer: small commercial landlords, brokerages, and property managers (roughly 5-
 Gigs exist on all three marketplaces plus VA agencies (Stealth Agents lease-admin pages). No first-hand buyer quotes yet.
 
 ## Competitors
-| Name | Pricing | Strength | Weakness / gap | Link |
-|------|---------|----------|----------------|------|
-| Kira | from about $2,500/mo (vendor-cited) | Accuracy | Too costly for small clients | https://www.sfailabs.com/guides/how-much-does-automated-lease-abstraction-cost-2026 |
-| LeaseScale | from $59/mo for 3 abstracts (cited) | Cheap entry | Small volume cap | https://www.capterra.com/p/10047639/LeaseScale/ |
-| Springbord | quote | Managed service | Enterprise orientation | https://springbord.com/lease-abstraction-services |
-| Freelancers | $25-$400 per lease | Flexible | Quality varies | see Upwork/Fiverr links |
+Evidence quality key: [C] confirmed on a listing/vendor page seen in search; [V] vendor-authored blog or aggregator, may be promotional; [I] inference. WebFetch to sfailabs.com failed (host not allowed), so all figures below come from search snippets only. Review volume for every small-buyer tool found is near zero, so top-3 praises/complaints could NOT be built; only the few data points noted exist.
+
+| Name | Type | Pricing | Strength | Weakness / gap | Size/funding | Link |
+|------|------|---------|----------|----------------|--------------|------|
+| Kira (Litera) | Direct, legal/enterprise | CORRECTION: the earlier "$2,500/mo" is unconfirmed. Capterra lists from CA$10,000 (per user/yr on one page) [V]; Toolradar lists "Small Business" $500/mo for 10 users [V]; sources conflict | Accuracy, brand, Deloitte case (vendor claim) | Enterprise price/implementation; needs training; one G2 review says poor on handwritten docs and lacks doc-system integrations; a 2020 TrustRadius review says no longer value for money and thin support. Tiny review counts (G2 1 review) | Owned by Litera | https://www.capterra.com/p/10011047/Kira/ , https://toolradar.com/tools/kira-systems , https://trustradius.com/reviews/kira-systems-2020-06-19-13-47-56 |
+| Prophia | Direct, CRE-specific | Conflicting: Software Advice from $2,500/yr; Capterra shows one-time "Prophia Abstract" at $20 plus custom Essentials/Portfolio plans [V]. Has a "Try it free" instant abstract page [C] | CRE-native (retail/office/industrial), self-serve instant abstract | Custom quotes for real use; no residential/multifamily | Series A $10.2M 2022 (GeekWire); trackers say $18.7-19.3M total; no new round found | https://www.prophia.com/instant-lease-abstract , https://www.geekwire.com/2022/prophia-which-extracts-info-from-commercial-real-estate-contracts-raises-10-2m/ , https://www.softwareadvice.com/property/prophia-profile/ |
+| LeaseScale (BIHR) | Direct, small-buyer | Starter $59/mo incl. 3 abstracts (about $19.67 each), usage based [C] | Cheap entry, closest to the wedge | 3-abstract cap on starter; Capterra 0 reviews, G2 1 review (5.0), so trust/accuracy unproven [C] | Unknown; tiny | https://www.capterra.com/p/10047639/LeaseScale/ , https://www.g2.com/products/leasescale/reviews |
+| DealLink AI | Direct, small-buyer | $25/mo usage based on Software Advice; $300/yr office license on Capterra [V] | Very cheap | Unknown quality; deal-flow oriented [I] | Unknown | https://www.capterra.com/p/10053627/DealLink-AI/ |
+| LeaseBase / LeaseCodex / Occupier | Adjacent lease admin | LeaseBase $19-29 per user/mo (listings disagree) [V]; others quote | Critical-date tracking | Mostly admin/accounting, not done-for-you abstraction [I] | Unknown | https://www.capterra.com/p/10043647/LeaseBase/ |
+| Springbord | Direct, managed service | Quote | Managed human service | Enterprise orientation (earlier note; not re-verified) | Unknown | https://springbord.com/lease-abstraction-services |
+| Yardi Smart Lease, MRI Contract Intelligence, VTS abstraction agents, Dealpath AI Extract | Platform features (bundled) | Bundled with suites; Yardi post dated 2026-03-26 [C via search] | Zero marginal cost to existing customers | Only help customers already on the platform; small landlords on Excel/QuickBooks not served [I] | Large | https://www.yardi.com/blog/?p=53908 , https://www.mrisoftware.com/products/lease-intelligence/ , https://propmodo.com/how-proptechs-biggest-platforms-are-taking-different-approaches-to-ai-agents/ |
+| General DIY AI (ChatGPT/Claude/DocuClipper, dev write-ups on abstracting a lease in 10 min) | Indirect | $0-$20/mo | Free, instant | No audit trail, accuracy and confidentiality risk, buyer must prompt and verify | n/a | https://www.docuclipper.com/solutions/lease-abstraction-software/ , https://dev.to/olubunminelson/how-to-abstract-a-commercial-lease-in-10-minutes-without-costar-or-a-25k-platform-n4j |
+| Freelancers / offshore / VAs / paralegals | Indirect | Upwork/Fiverr gigs; vendor blogs say US services $150-300/lease, offshore $50-100 (another says $25-60), AI pay-per-lease $10-30 [V] | Flexible, human judgment | Quality varies, turnaround, confidentiality (inference) | Fragmented | see Evidence links; https://rets.ai/blog/lease-abstraction-cost-in-house-outsourced-ai |
+| Do nothing (read lease when a date hits, Excel, broker memory) | Do-nothing | $0 | No effort | Missed renewal/option dates cost real money [I] | n/a | no source; inference |
+
+**Competition verdict: COMPETITION: contested-with-gap**
+
+Traffic estimates (SimilarWeb/Semrush) were not pulled; not available in this pass.
+
+## Wedge
+Self-serve AI abstraction is already $10-30 per lease (LeaseScale ~$20, Prophia $20 listing), so selling raw extraction at $50-100 will lose to tools and to ChatGPT. The defensible narrow offer is a done-for-you, human-verified abstract plus critical-dates calendar for NYC small landlords and brokers with 5-50 leases and no lease software, delivered in 24-48 hrs, with a signed accuracy review and NDA. Compete on trust, local relationships and verification (what cheap AI tools and 0-review startups cannot show), not on extraction. Price to the middle: $40-75 per lease versus $150-300 US human services, with a $99+/mo date-alert subscription. Inference: the gap is "trusted human-in-loop for people who will not operate software", not "no tool exists".
 
 ## Business model candidates
 Per-lease $50-100 with human-verified AI abstraction and 24-48 hr turnaround; upsell a monthly critical-dates calendar and alerts ($99-299/mo). First 30 days: abstract 5 free leases for local brokers or landlords in New York, then convert.
@@ -34,13 +49,21 @@ Per-lease $50-100 with human-verified AI abstraction and 24-48 hr turnaround; up
 $75 per lease, about 20 mins review, margin above 80%. 70 leases/month = $5k, or recurring critical-date monitoring.
 
 ## Scorecard
-Left for the ranker.
+Draft (competitor analyst; ranker owns the rest):
+- 5 AI leverage / margin: **4**. AI cuts abstraction from 4-8 hrs to about 20 min review (vendor-sourced hours, https://rets.ai/blog/lease-abstraction-cost-in-house-outsourced-ai); >70% margin plausible at $40-75, but the price ceiling is pressured by $10-30 self-serve tools (https://www.capterra.com/p/10047639/LeaseScale/), so not 5.
+- 8 Defensibility: **2**. No data moat in per-lease work; a model-agnostic workflow is easily copied. Mild compounding from an anonymized clause library, NYC broker referrals and recurring date-alert subscriptions. No hard evidence, so capped at 2 per rubric.
+Others: not scored.
 
 ## Risks & red-team notes
-Accuracy liability on missed clauses. Crowded with AI tools and cheap offshore labor, so price pressure is a risk. Lumpy volume. Confidentiality of lease documents is a concern for buyers.
+- Accuracy liability on missed clauses; confidentiality of lease documents.
+- **Crowding risk: medium-high.** Prophia (about $19M raised, per trackers), Yardi Smart Lease (2026-03-26), MRI Contract Intelligence and VTS agents ship abstraction inside suites, so any customer on those stacks is lost (feature risk is confirmed, not hypothetical). The sub-$60/mo tools (LeaseScale, DealLink) anchor price near $20/lease. General LLMs let a motivated landlord self-abstract for about $0.
+- Likely survivors: buyers who will not self-serve and want accountability; this is a service business, so growth is linear in founder time unless dates monitoring recurs.
+- Earlier Kira "$2,500/mo" figure is unverified (sources conflict: CA$10k/yr vs $500/mo).
+- Lumpy volume.
 
 ## Cheapest next experiment
 Offer 3 free abstracts to 30 NYC small landlords and brokers; pass if 5 reply and 2 send paid batches.
 
 ## Change log
 - 2026-11-26: created from marketplace listings and vendor pricing pages.
+- 2026-11-26: competitor-analyst pass. Expanded Competitors table, added Wedge, drafted criteria 5 and 8, verdict contested-with-gap. Corrected Kira pricing. Search-snippet evidence only; no traffic or review-text data.
