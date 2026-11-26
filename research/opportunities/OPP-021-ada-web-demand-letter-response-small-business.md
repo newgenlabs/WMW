@@ -112,10 +112,27 @@ First 30 days at $0: free scanner (axe, WAVE) audits of 50 NY small-retail sites
 ## Unit economics (back-of-envelope, assumptions)
 Price $1,000; 6-10 hrs delivery with AI help; margin high (labor only). 5 customers/mo = $5k. Channel: outbound + attorney referrals.
 
+## Wedge
+Narrowest offer: a fixed-price (~$750-$1,500, price is a hypothesis) "audit + fix + proof-of-remediation pack" for Shopify (and secondarily WordPress) stores under ~50 pages, for NY-area owners who have just received a complaint or letter, delivered in about 7-10 days and handed to their attorney as an exhibit (dated audit, issue list, before/after, accessibility statement, retest). It sits in the gap between $490/yr overlays (distrusted, FTC order, do not stop suits), audit-only shops ($1.25k-$2.75k, no fix), and TestParty-type managed remediation (quote-only, apparently monthly retainer). Founder in NY can network with NY defense attorneys as referral partners. This is a services business first; AI speeds scanning, code-fix drafting and report writing, but manual keyboard and screen-reader QA stays human. The offer must be framed as technical remediation, never legal advice. Inference: the gap is plausible but unproven; no source confirmed small buyers cannot find a $1-2k fixer.
+
+## Crowding assessment
+- Direct overlay field is saturated and cheap (~$490/yr, UserWay/accessiBe/AudioEye with $40M public-company scale), but that segment is the weak one, not the wedge.
+- Code-level, small-merchant remediation is thinner: TestParty ($4M seed, quote-only), audit shops, WordPress specialists. Contested, not saturated. New AI Shopify apps ($9-$49/mo) are a price-floor threat for the "scan + alt text" slice only.
+- Big-platform risk: Shopify states merchants own compliance and Dawn still has open issues; a bundled Shopify auto-fixer is possible but not signalled in anything found [I]. Overlay vendors adding "litigation support" programs show incumbents moving toward the legal-adjacent angle (UserWay).
+- Traffic/SimilarWeb/Semrush not collected; Semrush MCP not used this pass.
+
 ## Scorecard
-Not scored (ranker's job).
+Not scored (ranker's job). Draft scores from competitor analysis (evidence = links above; all vendor/search-summary grade, so capped by rubric's evidence rule where noted):
+- **5. AI leverage / margin: 3 (draft).** Scanning, fix drafting and reporting are automatable and labor-only margin is high (>70% plausible at $1k with 6-10 hrs), but manual assistive-tech QA and per-site custom theme work limit 5-10x leverage; overlays/apps already automate the cheap slice.
+- **8. Defensibility: 2 (draft).** No data/switching-cost moat in a one-off fix; some compounding via attorney referral relationships, a NY case-study library, and a monitoring subscription upsell. Reputation risk if a client is still sued.
+- Competitor-implied note for criterion 2 (willingness to pay): strong existence proof (AudioEye $40.3M revenue, audit shops list $1.25k-$2.75k, settlements $5k-$20k), though sourced from vendors.
+
+**COMPETITION: contested-with-gap**
 
 ## Risks & red-team notes
+- Crowding: see Crowding assessment. Biggest threat is a funded AI remediator (TestParty) pricing down, or overlays rebranding as "litigation support."
+- Overlay credibility collapse (FTC order) helps positioning, but buyers who already paid $490/yr may feel they "did something" and delay.
+- Evidence gap: no price of any competitor was read from a primary page; no Reddit/forum quotes; no traffic data. Re-verify before scoring.
 Quasi-legal adjacency (do not promise lawsuit immunity; FTC scrutiny of compliance claims). "Frivolous suit" narrative; some NY courts dismiss on standing. Crowded vendor field. Learning WCAG manual testing takes real effort. Buyers act reactively (after letter), so urgency is high but pipeline lumpy.
 
 ## Cheapest next experiment
@@ -123,4 +140,5 @@ Scan 40 NY Shopify/WordPress SMB sites with free tools, email 40 owners a 1-page
 
 ## Change log
 - 2026-11-26: Demand Validator pass: DEMAND moderate; added demand validation, UPL flag, draft scores 1/2/4/6 = 3/3/3/3; status signal -> validated-desk (conditional). Community size, Semrush data, and Reddit quotes still missing.
+- 2026-11-26: competitor-analyst pass. Added Competitors (direct/indirect), Wedge, crowding, draft scores for criteria 5 and 8, verdict contested-with-gap. All via WebSearch summaries (WebFetch blocked); no screenshots, traffic, or primary-page pricing.
 - 2026-11-26: created from tailwinds scan. Fetches of Seyfarth/KRDO blocked by network; stats come from search summaries - verify.

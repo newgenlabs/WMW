@@ -16,8 +16,23 @@ Buyer: small commercial landlords, brokerages, and property managers (roughly 5-
 | 2026-11 | Vendor blogs via search | pricing | Outsourced $75-$400 per lease (one source $200-$600); offshore $25-$60; AI pay-per-lease $10-$30; 4-8 hrs manual per lease. All vendor-sourced, unverified | https://rets.ai/blog/lease-abstraction-cost-in-house-outsourced-ai |
 | 2026-11 | Upwork | competitor signal | Freelancers already selling "AI lease abstraction pipeline" | https://www.upwork.com/services/product/development-it-an-ai-lease-abstraction-pipeline-for-your-commercial-portfolio-2047798077938014392 |
 
+Validator additions (2026-11-26). Quality key: A = primary/independent, B = marketplace listing (unverified transactions), C = vendor-authored, biased.
+
+| Date | Source | Type | Datapoint | Quality | Link |
+|------|--------|------|-----------|---------|------|
+| 2026 (Payscale, NYC) | Payscale | money | NYC Lease Administrator average $68,784, base range $60k-$75k (sample size not shown in snippet) | A- | https://www.payscale.com/research/US/Job=Lease_Administrator/Salary/ae38d465/New-York-NY-Abstracting |
+| 2025-04 | Salary.com | money | NY state Lease Administrator avg $64,187 (25th pct $53,370; 75th pct $77,536); NYC $69,972. National lease abstractor avg $58,799 (Salary.com) vs $82,454 (ZipRecruiter, 2026-06) | A- | https://www.salary.com/research/salary/benchmark/lease-administrator-salary/ny |
+| 2026-11 | Capterra | pricing | LeaseScale starter $59/mo incl. 3 abstracts (about $19.67 each) | A | https://www.capterra.com/p/10047639/LeaseScale/ |
+| 2026-11 | Vendor guides | counter | Outsourcing "hard to justify" for a handful of leases; dedicated tools pay off at roughly 100-500 leases/yr; free ChatGPT workable with manual checking (no independent accuracy study found) | C | https://rets.ai/blog/lease-abstraction-cost-in-house-outsourced-ai |
+| 2026-11 | Adventures in CRE | counter (free substitute) | Published ChatGPT lease-abstract walkthrough; Occupier offers free lease tracker and abstract template | C | https://www.adventuresincre.com/chatgpt-real-estate-analyst-lease-abstract/ |
+| 2002 (latest found) | US Census Economic Census (web archive) | buyer count | 1,099 nonresidential property manager establishments in NY State (NAICS 531312); 858 in 1997. Stale, state-level only | A (old) | https://webarchive.library.unt.edu/eot2008/20090506222954/http://www.census.gov/prod/ec02/ec0253anyt.pdf |
+
 ## Demand signals
-Gigs exist on all three marketplaces plus VA agencies (Stealth Agents lease-admin pages). No first-hand buyer quotes yet.
+- **Search demand:** not measured (no Semrush or Trends access this session). Many vendors (rets.ai, sfailabs, V7 Labs, Occupier, Baselane, Visual Lease) publish on lease abstraction cost, critical dates and AI tools, which hints at an active SEO topic but is not volume data. Trend direction: unknown.
+- **Community size and activity:** not measured. Reddit/G2/Upwork/Fiverr fetches blocked; a search for practitioner threads on spreadsheet critical-date tracking returned only vendor blogs and DEV Community posts. Pain is unevidenced, not disproven.
+- **Money evidence (independent):** (1) NYC lease administrators at about $60-75k (Payscale, Salary.com, 2025-2026) show budget exists at firms big enough to employ one. (2) LeaseScale's posted $59/mo for 3 abstracts is a real small-buyer price, at roughly $20 per abstract. (3) Gigs on Upwork and Fiverr show supply. No public revenue for any vendor or freelancer found. Per-lease prices from vendor blogs conflict by up to 8x ($75 to $600).
+- **Buyer reachability:** weak to moderate. About 1,100 nonresidential property manager establishments in NY State (2002, stale). No public member directory found for NYC commercial landlord associations (RSA is residential; its 25,000 vs 4,000 member counts are third-party and inconsistent). A list of 100 would have to be built via LinkedIn and broker sites; not verified by an actual pull.
+- **Counter-evidence:** (a) $10-30 per lease AI tools undercut $50-100 by 3-5x. (b) Free ChatGPT plus manual check is a credible substitute for few-lease buyers. (c) Offshore human abstraction quoted at $25-60. (d) Gig listings prove supply, not purchases. (e) Platform suites bundle abstraction (see Competitors).
 
 ## Competitors
 Evidence quality key: [C] confirmed on a listing/vendor page seen in search; [V] vendor-authored blog or aggregator, may be promotional; [I] inference. WebFetch to sfailabs.com failed (host not allowed), so all figures below come from search snippets only. Review volume for every small-buyer tool found is near zero, so top-3 praises/complaints could NOT be built; only the few data points noted exist.
@@ -52,6 +67,11 @@ $75 per lease, about 20 mins review, margin above 80%. 70 leases/month = $5k, or
 Draft (competitor analyst; ranker owns the rest):
 - 5 AI leverage / margin: **4**. AI cuts abstraction from 4-8 hrs to about 20 min review (vendor-sourced hours, https://rets.ai/blog/lease-abstraction-cost-in-house-outsourced-ai); >70% margin plausible at $40-75, but the price ceiling is pressured by $10-30 self-serve tools (https://www.capterra.com/p/10047639/LeaseScale/), so not 5.
 - 8 Defensibility: **2**. No data moat in per-lease work; a model-agnostic workflow is easily copied. Mild compounding from an anonymized clause library, NYC broker referrals and recurring date-alert subscriptions. No hard evidence, so capped at 2 per rubric.
+Draft (demand-validator; criteria 1, 2, 4, 6):
+- 1 Pain intensity: **2**. No first-hand complaints found (Reddit blocked, searches returned vendor content only). Pain plausible (4-8 hrs per lease, missed notice dates) but vendor-asserted.
+- 2 Proven willingness to pay: **3**. Posted prices (LeaseScale $59/mo), NYC lease-admin salaries of $60-75k, active marketplace gigs. Not 4 because per-lease prices are vendor-sourced and conflict, and small buyers have $10-30 or free options.
+- 4 Reachability: **3**. Findable via LinkedIn and broker sites, but no public directories found; unverified by actual list pull.
+- 6 Market size and expansion path: **3**. Adjacent offers exist (critical-date monitoring, rent-roll cleanup, due-diligence batches), but small clients mean low volume per client; $50k MRR likely needs batch or larger clients. No current NYC count.
 Others: not scored.
 
 ## Risks & red-team notes

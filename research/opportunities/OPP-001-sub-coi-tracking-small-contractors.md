@@ -21,10 +21,26 @@ Buyer: owner/office manager of small general contractors, remodelers, property m
 | 2026-11 | bcs pricing page via search | pricing | Says free up to 25 vendors (verify). | https://getbcs.com/pricing |
 | 2026-11 | AlternativeTo via search | pricing | myCOI listed from about $1500/month (unverified; likely enterprise tier). | https://alternativeto.net/software/mycoi/about |
 
-No Reddit or forum pain quotes captured this run. Need 3+ independent pain sources.
+Added by demand-validator 2026-11-26 (all search snippets, pages not opened; V = vendor-authored, A = aggregator, S = statute/agency):
+| Date | Source | Type | Datapoint | Link |
+|------|--------|------|-----------|------|
+| 2026-11 | bcs pricing (V) | pricing | Self-serve $11.40/vendor/yr ($0.95/mo); full service from $17.80/vendor/yr with $10,000/yr minimum. | https://getbcs.com/pricing |
+| 2026-11 | Vertikal RMS guide (V) | pricing | Entry platforms $800-2,000/yr for under 50 vendors; another estimate small-business plans $100-300/mo. Sources conflict. | https://vertikalrms.com/article/how-much-does-coi-tracking-software-cost-2025-pricing-guide/ |
+| 2026-11 | RiskPartner COI (V) | pricing | Full-service COI processing listed $1,000-$10,000+/mo plus subscription. Enterprise. | https://softwarefinder.com/insurance-software/riskpartner-coi |
+| 2026-11 | myCOI on Capterra (A) | pricing | Starts at $25,000/yr per Capterra; AlternativeTo said ~$1,500/mo. Conflicting, enterprise. | https://www.capterra.com/p/234580/myCOI/ |
+| 2026-11 | Billy managed services (V) | competitor | Markets managed COI tracking for construction; confirms done-for-you already sold. | https://billyforinsurance.com/managed-services |
+| undated | JLC (trade press) and vendor blogs | pain | Manual tracking breaks as subs multiply; anecdotes of a lapsed GL found only during a claim; "$47,000"-type figures are illustrative, not independent. | https://www.jlconline.com/remodeling/keep-record-of-subcontractors-insurance/ |
+| 2025-07 (2022 Economic Census) | NAHB Eye on Housing | market size | 128,187 residential remodeler establishments with payroll in 2022, up from 73,888 in 2017; excludes non-employer firms. | https://eyeonhousing.org/2025/07/residential-remodelers-outnumber-single-family-builders-in-the-u-s/ |
+| 2026-11 | NY Insurance Law 2102 / NYC Business / DFS opinion (S) | regulatory | Reviewing or evaluating insurance policies, or insurance consulting, for pay requires a license in NY. | https://www.nysenate.gov/legislation/laws/ISC/2102 |
 
 ## Demand signals
-Multiple job postings across boards for COI-tracking admins. A crowded software tier exists, which shows budget, but cheap tools (free to $29) suggest software price pressure.
+1. Search demand: NOT measured (no Semrush/Trends run in this pass; no volume figures, none inferred). Many vendor SEO blogs targeting COI tracking suggest vendors see commercial value, which is indirect.
+2. Community size/activity: not established; zero direct community evidence.
+3. Money evidence, three independent categories: (a) software $0-$150/mo for small buyers (PaperBoss, bcs, Certificial); (b) managed offers from bcs, Billy, myCOI, RiskPartner, Flashtract, though minimums skew enterprise; (c) VA labor via job listings and Stealth Agents (listing count and pay not captured). This proves a paid category, not that small GCs pay ~$200/mo for done-for-you.
+4. Pain claim: uninsured-sub liability cost rests on vendor marketing only; unverified.
+5. Market size: 128,187 payroll remodeler establishments (2022) is a large pool; the share with 10+ subs and unsolved COI tracking is unknown.
+6. Buyer reachability: no list verified. Plausible routes, not verified this run: state/NYC contractor license lookups, local NAHB/ABC/AGC chapter directories, map-based scrapes.
+7. Counter-evidence: free tiers (bcs 25 vendors, TrustLayer 50, Certificial, CertCove); offshore VAs at about $6-10/hr (vendor-cited) cap labor-substitute value; incumbents already sell managed service; most under-20-sub firms may simply do nothing.
 
 ## Competitors
 Evidence quality key: [S] = search-result snippet only (page not opened; WebFetch blocked for getbcs.com, billyforinsurance.com, flashtract.com, dev.to). [V] = vendor self-reported. [I] = inference. Nothing below was verified on a vendor's own page. Traffic estimates (SimilarWeb/Semrush) and review-level top-3 praises/complaints were NOT obtained except for myCOI.
