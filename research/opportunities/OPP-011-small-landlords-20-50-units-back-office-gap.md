@@ -18,8 +18,36 @@ Buyer: self-managing US landlords / micro property managers with ~20-50 doors. T
 
 Note: WebFetch could not reach biggerpockets.com / g2.com (network allowlist); all above from WebSearch snippets only.
 
+### Demand-validator additions (2026-11-26)
+Quality key: A = primary/first-party or official stats (seen via search result, not fetched); B = vendor/freelancer marketing page (self-interested); C = forum snippet, content not read. Pages are undated unless stated. No page was fetched directly; all from WebSearch summaries.
+| Date | Source | Type | Datapoint | Q | Link |
+|------|--------|------|-----------|---|------|
+| undated | BiggerPockets threads "Bookkeeping for small landlords - what do you use and is it working?" (2 posts) | demand | Question recurs; replies unread | C | https://www.biggerpockets.com/posts/7273994 ; https://www.biggerpockets.com/posts/7276770 |
+| undated | BiggerPockets "bookkeeping services i need help", "virtual bookkeeping services", "full cycle property accounting worth to you" | WTP | Landlords shop for outsourced bookkeeping; one poster proposed ~$100/mo per property incl. QBO and tax work (individual proposal, not a market rate) | C | https://www.biggerpockets.com/forums/48/topics/1241367-what-s-full-cycle-property-accounting-worth-to-you |
+| undated | RemoteBooksOnline (vendor) | money | Claims small/mid real estate investors pay $300-800/mo; ~$300-500 for 1-3 properties, ~$500-800 for 4-10 with renovations; >$1,000 for multi-LLC | B | https://www.remotebooksonline.com/blog/how-much-do-bookkeeping-services-cost-for-real-estate-businesses |
+| undated | Steph's Books (vendor) | money | Starter $400/mo for 1-5 rental units | B | https://stephsbooks.com/industries-served/rental-property-bookkeeping |
+| undated | Taxfyle (vendor) | money | From $249/mo annual or $299 monthly (<$35k monthly expenses) | B | https://www.taxfyle.com/bookkeeping-lp/real-estate |
+| undated | WCG Inc (vendor) | money | Quad-monthly accounting "popular for rentals" from $175/mo (per-property scope unclear) | B | https://wcginc.com/kb-rental-property/rental-property-accounting |
+| undated | Upwork agency / Clutch listing | money floor | PM bookkeeping agencies at $20-50/hr (Upwork) and $25-49/hr (Clutch); scope: bank recs, owner statements, deposits, 1099s | B | https://www.upwork.com/agencies/realtybookkeepers/ ; https://clutch.co/profile/answer-tenant |
+| undated | Upwork/Fiverr/Contra productized gigs | money / commoditization | Dozens of AppFolio/Buildium/QBO bookkeeping gigs; one Contra provider from $100/mo | B | https://contra.com/s/YmWklYZg-property-management-bookkeeping |
+| 2024 RHFS | Census/HUD survey via HousingWire | size | Individuals own 59% of rental properties but 32% of units; LLC/LP/LLP 21% of properties, 43% of units | A (secondary) | https://www.housingwire.com/articles/small-investors-housing-supply/ |
+| 2021 RHFS | Terner Center deck | size | 8.2M units in 493k small multifamily properties (about 17% of rental stock); "small" there is roughly 5-49 units | A (secondary) | https://ternercenter.berkeley.edu/wp-content/uploads/2024/02/Ownership-and-Management-of-Small-Multifamily-Rental-Properties-Webinar-Presentation-2024.pdf |
+| undated | AppFolio blog / ManageCasa analysis | pricing | 50-unit minimum for AppFolio Core is AppFolio-stated (A); $298 or $280 monthly minimum is third-party only (B) | A/B | https://www.appfolio.com/blog/choosing-property-management-software-under-250-units |
+| undated | CHIP 2024 agenda; CB Insights | reach (NY) | CHIP described as trade group of "more than 4,000 housing providers"; CB Insights (secondary) says it merged with Rent Stabilization Association in Sept 2024 into the New York Apartment Association. Verify at the org's own site | B | https://medium.com/@CHIPNYC/2024-legislative-agenda-for-housing-policy-134ff65eec97 |
+| undated | Baselane/Stessa review roundups | counter | Baselane core free (banking, bookkeeping); Stessa free tier, paid ~$12-35/mo; Landlord Studio from $12/mo | B | https://www.turbotenant.com/reviews/baselane/ |
+| undated | Rentec/Baselane/BiggerPockets spreadsheet posts | counter | Spreadsheet + monthly bank check described as workable for 1-3 rentals; pain grows with unit count; many authors sell software | B/C | https://www.biggerpockets.com/posts/7333984 |
+
 ## Demand signals
-Many recurring BiggerPockets threads; vendors (DoorLoop, Baselane, TenantCloud, RentRedi) publish "AppFolio alternative" SEO pages, indicating paid-search demand.
+Original (scout): Many recurring BiggerPockets threads; vendors (DoorLoop, Baselane, TenantCloud, RentRedi) publish "AppFolio alternative" SEO pages, indicating paid-search demand.
+
+Validator pass:
+- **Search demand:** not measured (no Semrush/Trends access this run); trend direction UNKNOWN. Indirect only: many vendors publish "AppFolio alternative"/"Stessa alternative" pages (B, inference).
+- **Community:** BiggerPockets has recurring "software under 50 units" (IDs 943549, 981865, 1068832, 7336726) and "bookkeeping for small landlords" (7273994, 7276770, 7333984) threads. Member counts, posting rates and reply sentiment NOT measured (blocked); Reddit not checked.
+- **Money (category):** Outsourced rental bookkeeping is a paid category: ~$175-500/mo for 1-5 properties from US vendors (B), $300-500/mo "normal" for a 9-unit owner per the competitor-analyst's BiggerPockets citation (F, not independently verified by me: https://www.biggerpockets.com/posts/7327361), $20-50/hr agencies, $100/mo floor freelancers. These are 3+ independent vendor sources, but all self-published pricing, no transaction or revenue data (no Indie Hackers/Starter Story/Crunchbase evidence found).
+- **Money (segment):** NO source prices bookkeeping for 20-50-door self-managers. The $150-300/mo hypothesis is an extrapolation (inference).
+- **Market size:** ~493k small multifamily properties, 8.2M units (2021 RHFS). Count of owners with 20-50 doors not found; Census RHFS table creator could give it (todo).
+- **Reachability (founder in NY):** BiggerPockets posters (public, DM-able); NYC owner trade groups (CHIP / NY Apartment Association, verify status); NYC rent-stabilized small owners as a dense local niche (inference). Unverified: whether NYC HPD registration data can give a list of 100 owners.
+- **Counter-evidence:** (1) free/cheap tools (Baselane core free, Stessa free, Landlord Studio $12/mo) attack a $150-300/mo price; (2) offshore labor at $20-50/hr caps pricing: 2-3 hrs/client is $40-150 of market labor; (3) spreadsheets seen as good enough at 1-3 doors; (4) segment pain rests on one unread thread; (5) found no public revenue evidence for a landlord-bookkeeping service, and no "nobody pays" threads either (absence of evidence, search was snippet-limited); (6) AI entrants (RentRedi AI suite, Sofia AI) per competitor-analyst.
 
 ## Competitors
 Evidence quality key: [S] = WebSearch summary of third-party pages (not read directly); [C] = competitor-authored/biased; [F] = forum anecdote. Nothing below was fetched from the vendor pages directly; no traffic (SimilarWeb/Semrush) or funding data gathered. Prices conflict across sources; verify before quoting.
@@ -70,6 +98,19 @@ Key correction to the premise: "priced out of AppFolio" is real but not the bind
 - Criterion 5, AI leverage / margin: **3** (draft). AI can cut categorization/reconciliation time, and outsourced bookkeepers charge $300-1,200/mo, so margin >70% is plausible. Capped because per-client time is still hours at first, bank-feed/export access is messy, and the founder has no accounting edge, so human review remains needed. Evidence: Steph's Books and BiggerPockets pricing above [S/F].
 - Criterion 8, Defensibility: **2** (draft). Service has low switching costs beyond historical books; AI-native entrants (Sofia AI, RentRedi AI suite, Baselane free) are commoditizing the software layer. Only modest compounding via client data/templates and referral reputation.
 
+## Scorecard (draft, demand-validator; criteria 1, 2, 4, 6 only)
+| # | Criterion | Draft | Basis |
+|---|-----------|-------|-------|
+| 1 | Pain intensity | 3 | Recurring BiggerPockets threads and a spreadsheet workaround, but replies unread and free tools soften pain (C) |
+| 2 | Willingness to pay | 3 | Paid outsourced-bookkeeping category verified at $175-500/mo for 1-5 properties (B, vendor-sourced); nothing specific to 20-50 doors |
+| 4 | Reachability | 3 | Public BiggerPockets posters; NY owner associations exist; no verified list of 100 buyers yet |
+| 6 | Market size / expansion | 3 | ~493k small multifamily properties (A-secondary); $5k to $50k MRR needs roughly 170-250 clients at $200-300/mo; expansion into tax-prep referrals or software is plausible but unproven |
+
+## Verdict (demand-validator)
+**DEMAND: moderate-to-weak (low confidence).** Most decisive datapoint: outsourced rental bookkeeping is a paid category at $175-500/mo for 1-5 properties (vendor pages, B), but free tools (Baselane core, Stessa) and $20-50/hr freelancers cap price, and no source prices the 20-50-door self-manager segment itself.
+Status kept at `candidate`, not `validated-desk`: there are 2+ money sources, but all are vendor-marketing quality and for a different (1-10 property) segment, and segment pain rests on one unread snippet. Promote after the field test below.
+Unit-economics note: at $20-50/hr market labor, $200/mo works only if hours per client fall below ~1.5 (inference); the competitor-analyst's $250-450/mo wedge price is more consistent with the vendor pricing seen.
+
 ## Risks & red-team notes
 - Crowding: **high on the software side.** RentRedi shipped AI accounting (Dec 2025), Sofia AI launched Apr 2026, Baselane/Stessa free, Buildium/DoorLoop AI features likely. "Will the platform ship this?" Answer: already happening for categorization and Schedule E. A software product is not a viable wedge; a human-in-loop service is less exposed but also less scalable.
 - Premise risk: initial "AppFolio price floor" framing is stale for Buildium/Rentec; verify the BiggerPockets thread's actual complaint.
@@ -80,8 +121,9 @@ Key correction to the premise: "priced out of AppFolio" is real but not the bind
 **COMPETITION: contested-with-gap** (confidence: low-medium; gap is the labor-heavy monthly close and reconciliation, not the price floor).
 
 ## Cheapest next experiment
-Read the BiggerPockets thread replies manually; DM 10 posters offering a free month of reconciliation. Pass: 3 accept, 1 says they'd pay.
+Read the BiggerPockets thread replies manually (7336726, 7273994, 7276770, 7333984, 7327361, 1241367) from a machine with access; log what posters pay now and what they would pay for 20+ doors. DM 10 posters and post in 1-2 NYC landlord groups offering a free month of reconciliation. Pass: 3 accept, 1 says they'd pay >= $150/mo; also ask why they did not use Baselane/Stessa. Also pull Census RHFS counts for 25-49 unit owners and test whether NYC HPD registration data yields an owner list.
 
 ## Change log
 - 2026-11-26: created from search-snippet evidence (fetch blocked).
+- 2026-11-26: demand-validator desk pass: added money/size/reach/counter-evidence, draft scores 1,2,4,6 (3/3/3/3), verdict moderate-to-weak; status signal -> candidate.
 - 2026-11-26: competitor-analyst filled Competitors, Wedge, draft scores for criteria 5 and 8, risks; verdict contested-with-gap. All evidence from WebSearch summaries; corrected Buildium pricing premise.
