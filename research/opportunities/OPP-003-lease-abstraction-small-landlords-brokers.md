@@ -84,6 +84,12 @@ Others: not scored.
 ## Cheapest next experiment
 Offer 3 free abstracts to 30 NYC small landlords and brokers; pass if 5 reply and 2 send paid batches.
 
+## Verdict
+**DEMAND: moderate (low confidence; weak for the sub-$100 per-lease segment specifically).** Most decisive datapoint: a paid market exists (NYC lease administrators about $60-75k per Payscale and Salary.com, 2025-2026; LeaseScale posts $59/mo for 3 abstracts on Capterra), but credible alternatives price at $10-30 per lease or free, undercutting the $50-100 hypothesis by 3-5x, and no first-hand buyer evidence was obtainable. Moved to validated-desk on the 2+ independent money sources rule (salary data, LeaseScale listing); this is the weakest form of pass, so go straight to field validation. Suggest reframing the offer toward batch backlog cleanups (10-100 leases for a sale, refinance or diligence) and monitoring, not per-lease extraction.
+
+Extra experiment steps: (1) pull a 100-name NYC broker and small property manager list from LinkedIn to test reachability; (2) in outreach, ask what they pay today and how they track dates, to capture first-hand quotes; (3) test a flat-fee 10-lease backlog price against per-lease pricing.
+
 ## Change log
 - 2026-11-26: created from marketplace listings and vendor pricing pages.
+- 2026-11-26: demand-validator pass. Added salary data, counter-evidence, reachability, draft scores for criteria 1, 2, 4, 6, verdict, status to validated-desk. Limits: Reddit, G2, Upwork, Fiverr blocked; no Semrush or Trends data; search-snippet based.
 - 2026-11-26: competitor-analyst pass. Expanded Competitors table, added Wedge, drafted criteria 5 and 8, verdict contested-with-gap. Corrected Kira pricing. Search-snippet evidence only; no traffic or review-text data.

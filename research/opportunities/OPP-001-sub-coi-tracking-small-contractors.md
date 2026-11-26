@@ -84,7 +84,13 @@ Done-for-you "COI desk" at flat $150-300/month per contractor: client forwards s
 Price $200/mo, delivery about 1-2 hrs/month per client after setup, margin above 80%. 25 clients = $5k MRR.
 
 ## Scorecard
-Left for the ranker. Competitor Analyst drafts only:
+Left for the ranker. Demand-validator drafts (criteria 1, 2, 4, 6; no direct evidence caps at 2 per rubric):
+- **1 Pain intensity: 2.** Vendor blogs and trade press only; no buyer-voiced complaints found.
+- **2 Willingness to pay: 3.** Paid category with managed tiers and job listings, but small-buyer evidence is $0-150/mo software and $42-125/mo implied managed; $200 done-for-you unevidenced.
+- **4 Reachability: 2.** No verified list; likely 3-4 once license lookups or association directories are checked.
+- **6 Market size/expansion: 3.** 128,187 remodeler establishments (2022); adjacent trades, property managers and insurance agencies plausible; price pressure limits path to $50k MRR.
+
+Competitor Analyst drafts only:
 - **5 AI leverage / margin: 4.** Extraction and limit-checking are well within current AI; delivery is 1-2 hrs/client/month (assumption). Margin is high but price is capped by $0-$49 software and $10-30/vendor/yr managed rates. Evidence: pricing links above.
 - **8 Defensibility: 2.** No lock-in; a client can move to a free tool in a day. Only modest compounding from client-specific requirement templates and relationships. Evidence: free tiers at bcs, TrustLayer, Certificial, CertCove.
 
