@@ -110,4 +110,5 @@ COMPETITION: contested-with-gap
 
 ## Change log
 - 2026-11-27: created from scout run.
+- 2026-11-27: demand-validator added quality-labelled evidence, pricing/instructor-pay benchmarks, liability notes, draft scores 1/2/4/6, verdict unproven/weak, status parked.
 - 2026-11-27: competitor-analyst added competitors table, gaps, wedge, crowding risk, draft scores 5 and 8, verdict contested-with-gap.
