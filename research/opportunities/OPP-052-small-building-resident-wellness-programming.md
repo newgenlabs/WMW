@@ -1,8 +1,8 @@
 # OPP-052 - Small/mid NYC rental, condo and co-op buildings: outsourced resident wellness programming (zero-capex amenity activation)
 
-- **Status:** signal
-- **Score:** not scored (ranker) - **Gates:** UNVERIFIED (buyer-pays at small-building tier; insurance for in-person classes)
-- **Created:** 2026-11-27 - **Last updated:** 2026-11-27 - **Source agent(s):** market-scout
+- **Status:** parked (demand validator 2026-11-27: DEMAND unproven/weak at 50-300 unit NYC tier; fewer than 2 independent money sources; revisit only if the field test below yields budget quotes)
+- **Score:** not scored (ranker) - **Gates:** UNVERIFIED (buyer-pays at small-building tier; insurance for in-person classes, see risks)
+- **Created:** 2026-11-27 - **Last updated:** 2026-11-27 - **Source agent(s):** market-scout, competitor-analyst, demand-validator
 
 ## Who & what pain
 Buyer: property managers / boards of 50-300 unit buildings with a gym, lounge or terrace that sits underused. Job: run a monthly calendar of wellness events (health education talks, sleep/stress/nutrition sessions, vendor-led classes) and report engagement. Incumbent Elite Wellness Amenity Group serves larger multifamily; smaller buildings are not evidently served. Nurse founder can deliver health-education content (not treatment) and book freelance instructors on a pass-through basis.

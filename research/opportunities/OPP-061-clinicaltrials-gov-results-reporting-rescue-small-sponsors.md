@@ -64,6 +64,14 @@ Flat fee per study ($750-1,500) for results-module entry plus QA-comment respons
 10-25 hours per study first time, falling with templates; at $1,000 that is $40-100/hr initially. Margin high (no COGS). Limits: needs sponsor stats outputs; cannot create analysis. AI leverage: table-to-structure extraction with human check.
 
 ## Scorecard
+Draft scores (demand-validator, 2026-11-27):
+- 1 Pain intensity: 3. Real exposure and FDA campaign, but voluntary letters, no CMPs, no buyer complaints found.
+- 2 Willingness to pay: 2. Capped: one internal university fee schedule plus labor-rate proxies; no small-sponsor price list, revenue or gig postings.
+- 4 Reachability: 3. Registry gives a buildable sponsor list; contacts generic, no community verified.
+- 6 Market size & expansion: 2. About 3,000 trials in the reminder wave, one-off, news-driven spike; tracker upsell unevidenced.
+
+**DEMAND: unproven** (leaning weak-moderate). Most decisive datapoint: FDA's 3,000+ trial count is real, but the only enforcement history found is 8 Notices and 0 penalties, and the only per-study price is an internal university fee (UCLA $1,000-2,500).
+
 Unscored (ranker). Draft scores from competitor-analyst (provisional, to be confirmed by ranker):
 - Criterion 5 AI leverage/margin: 3 (capped near 2-3 because evidence is inference). AI can plausibly cut 10-45 hrs/study toward the low end via table-to-field extraction and QA-comment drafting, margin >70% at $750-1,500, but sponsors must supply stats outputs and confidential data limits tool choice. Competitors are quote-only and human-heavy, so cost advantage is plausible but unproven.
 - Criterion 8 Defensibility: 2. Process knowledge and sample library compound slightly; reference customers and speed help; but no data moat, switching cost is low per trial, and Veeva/Citeline/CROs can undercut. Multi-trial tracker upsell could raise to 3.

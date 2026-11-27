@@ -1,8 +1,9 @@
 # OPP-041 - GLP-1 / weight-loss clinics and med spas: website and social claims scrub against FDA/FTC enforcement language
 
-- **Status:** signal
-- **Score:** not scored (ranker) - **Gates:** UNVERIFIED (UPL/legal-advice boundary must be avoided; no licence needed for a flag-only marketing review, but unconfirmed)
-- **Created:** 2026-11-27 - **Last updated:** 2026-11-27 - **Source agent(s):** market-scout (longevity/wellness run)
+- **Status:** parked (demand-validator desk pass 2026-11-27: enforcement real, paying demand for a cheap flag-only scan unproven; unpark only on field-test pass)
+- **Score:** not scored (ranker) - **Gates:** UNVERIFIED (UPL/legal-advice boundary must be avoided; no licence needed for a flag-only marketing review, but unconfirmed; gate "no identifiable buyer who pays today" not yet cleared for this specific offer)
+- **Created:** 2026-11-27 - **Last updated:** 2026-11-27 - **Source agent(s):** market-scout (longevity/wellness run); competitor-analyst; demand-validator
+- **DEMAND: unproven** - Most decisive datapoint: enforcement is heavy and recurring (FDA letters Sept 2025, Feb/Mar 2026, June 2026, including small med spas), but the only observed prices for compliance help are association dues ($395-845/yr), law-firm engagements (about $3,000-3,500) and LegitScript (about $3,000 year one); no source shows any clinic buying a $250-500 flag-only scan.
 
 ## Who & what pain
 Buyer: owner or practice manager of a small independent GLP-1 / medical weight-loss clinic, med spa, or telehealth-adjacent wellness clinic that sells compounded semaglutide/tirzepatide. Job: find and rewrite website, Instagram, and ad copy that implies FDA approval or equivalence to Wegovy/Zepbound, uses unsubstantiated benefit claims, or uses incentivized testimonials, before a regulator or pharmacy partner flags it. Today: nothing systematic; owners rely on the compounding pharmacy's templates or a lawyer at hourly rates (unverified).
