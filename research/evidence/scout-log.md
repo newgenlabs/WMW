@@ -1,5 +1,20 @@
 # Scout log
 
+## 2026-11-27 - Longevity and wellness real estate run (OPP-051 to OPP-055)
+Angles: (1) money already moving (consultant/vendor price pages, commissions), (2) tailwinds (med spa/longevity leasing boom, Fannie ERS), (3) boring industry (landlord/PM operations), (4) listings as demand proxy (treatment rooms).
+Created: OPP-051 landlord wellness-tenant screening, OPP-052 small-building wellness programming, OPP-053 retreat venue sourcing, OPP-054 Fitwel/WELL doc support, OPP-055 NYC clinician room matching.
+Dropped/noted: Fannie Mae ERS (CORES/ERS for affordable owners; mentioned in OPP-052 only, sponsor-level certification too heavy); home air/water/sleep retrofits (physical install, capital); senior living wellness (in-house hires, no outsourcing evidence found).
+Caveat: WebFetch not used; all evidence is search snippets. No first-hand buyer quotes found for any of the five; pain is inferred from vendor and trade content.
+
+## 2026-11-27 - Biotech capital-light run (OPP-061 to OPP-064)
+Angles: (1) small-biotech ClinOps/enrollment pain (trade press), (2) federal tailwinds (FDA ClinicalTrials.gov reminder wave Apr 2026, SBIR reauthorization), (3) EU CTR lay-summary obligation, (4) longevity claims enforcement (NAD/NARB, FDA letters), (5) freelance/gig and rate benchmarks.
+Created: OPP-061 (ClinicalTrials.gov results rescue), OPP-062 (lay summaries + recruitment materials), OPP-063 (clinician-eye protocol burden review), OPP-064 (longevity claims gap scan; possible reject on UPL).
+Dropped / not pursued:
+- SBIR/NIH grant writing: reauthorized Apr 13, 2026 for 5 years (https://www.crowell.com/en/insights/client-alerts/sbirsttr-programs-reauthorized-after-six-month-lapse) but market looks mature and success-fee driven (unverified); no repeated small-buyer pain found.
+- Test-result interpretation content for biological age tests: clinical-advice and scope-of-practice risk; test validity disputed (https://news.stanford.edu/stories/2026/09/biological-age-tests-tips-advice).
+- Patient recruitment lead gen/ads: needs ad spend and IRB-gated; no evidence found of small buyers.
+Tooling note: Amass trial/publication tools and WebFetch (gtlaw.com not resolvable) were not usable; all evidence is search-snippet quality. No Reddit/Upwork buyer quotes were found.
+
 ## 2026-11-26 - Tailwinds & deadlines run (OPP-021 to OPP-023)
 Angles: (1) federal/NY compliance deadlines, (2) tax/benefit rule changes, (3) platform/trade changes (de minimis), (4) litigation trends.
 Created: OPP-021 (ADA Title III web demand letters), OPP-022 (2026 W-2 tips/overtime reporting), OPP-023 (ADA Title II small gov).
