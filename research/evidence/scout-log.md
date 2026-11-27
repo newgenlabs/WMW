@@ -1,5 +1,18 @@
 # Scout log
 
+## 2026-11-27 - Longevity and wellness run (OPP-041 to OPP-045)
+Angles: (1) clinic-side workflow pain (intake/lab reports), (2) job postings and freelance gigs (Upwork, Fiverr, longevity clinic roles), (3) regulatory/enforcement tailwinds (FDA GLP-1, NY med spa inspections, FTC claims), (4) HSA/DPC/LMN tailwinds, (5) recovery studio and employer wellness.
+Created: OPP-041 GLP-1/med spa claims scrub, OPP-042 NY inspection-readiness packs, OPP-043 fractional care-coordinator desk, OPP-044 Practice Better/Healthie setup, OPP-045 recovery studio screening kit.
+Dropped or not filed (reasons):
+- Perimenopause/menopause: well-funded (Midi $100M Series D Feb 2026, Hims entering); no small-operator gap found.
+- Letter of medical necessity (HSA/FSA) services: needs licensed clinician issuing LMNs; Truemed already runs a network ($20 customer fee, older doc); founder scope risk.
+- Direct primary care HSA tailwind (IRS Notice 2026-5, $150/mo cap): real but buyer pool small and advice would be tax-adjacent; worth a later look.
+- Biometric screening for employers ($30-75/person, Lifemark/Montage): needs POC testing equipment and CLIA considerations; fails capital/licensing gates.
+- Digital CBT-I/sleep coaching: employer demand cited but vendor-led (Sleep Reset); no solo gap evidenced.
+- Longevity lab/protocol interpretation freelance (Upwork $35-150/hr, physician advisor roles): requires licensed MD/ND scope; out of scope.
+- AI receptionists for med spas: vendor-crowded (Zenoti, Frontdesk), overlaps rejected-type OPP-004.
+Tooling note: WebFetch not used; all evidence is WebSearch snippet summaries (paraphrase). No Reddit threads retrievable; pain quotes are absent or flagged unverified.
+
 ## 2026-11-27 - Longevity and wellness real estate run (OPP-051 to OPP-055)
 Angles: (1) money already moving (consultant/vendor price pages, commissions), (2) tailwinds (med spa/longevity leasing boom, Fannie ERS), (3) boring industry (landlord/PM operations), (4) listings as demand proxy (treatment rooms).
 Created: OPP-051 landlord wellness-tenant screening, OPP-052 small-building wellness programming, OPP-053 retreat venue sourcing, OPP-054 Fitwel/WELL doc support, OPP-055 NYC clinician room matching.
