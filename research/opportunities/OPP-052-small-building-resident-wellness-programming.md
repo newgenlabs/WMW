@@ -23,8 +23,33 @@ Vendor press volume, in-house job postings. No building-manager first-hand quote
 ## Competitors
 | Name | Pricing | Strength | Weakness / gap | Link |
 |------|---------|----------|----------------|------|
-| Elite Wellness Amenity Group | unverified | turnkey staffing, reporting | targets larger portfolios (assumption) | https://nerej.com/transforming-apartment-gyms-elite-wellness-amenity-group |
-| Peloton business / equipment makers | hardware | brand | hardware, not programming | https://business.onepeloton.com/blog/multi-family-residential-building-wellness-amenities |
+Evidence quality key: [S] = search-result snippet only (pages not fetched; WebFetch blocked for strive2bfit.com), [V] = vendor-authored/marketing, [I] = inference. No G2/Capterra/Trustpilot reviews or SimilarWeb/Semrush traffic were pulled; reviews and traffic are NOT captured for any row. No vendor publishes prices.
+
+| Name | Type | Pricing | Target / onboarding | Strength | Weakness / gap | Link |
+|------|------|---------|---------------------|----------|----------------|------|
+| Elite Wellness Amenity Group (+ ResiLife app) | Direct, managed white-label operator | Unpublished [S][V] | Larger multifamily portfolios [I]; staffing + programming + engagement reporting; "zero CapEx" pitch | Turnkey, reporting, app for event RSVP/rewards [S][V] | Likely portfolio-scale minimums [I]; small buildings not evidently served | https://nerej.com/transforming-apartment-gyms-elite-wellness-amenity-group ; https://nerej.com/elite-wellness-amenity-launches-resilife |
+| Strive (Guided Fitness) | Direct, bundled per-unit | "Fully-burdened" per-unit model, classes/events included, annual budget, centralized invoicing; no dollar figures [S][V] | Portfolio operators [I] | Single invoice, wide class menu (yoga, HIIT, Zumba, kids) [S][V] | Per-unit model suggests portfolio contracts; price opaque | https://strive2bfit.com/resources/best-residential-fitness-programs/ |
+| Torch Fitness (Valet Living) | Direct, owned by larger amenity-services company | Unpublished [S][V] | Multifamily communities, mostly large [I] | Claims 98% class fill (vendor claim) [S][V] | Corporate parent; NYC small-building fit unknown | (named in search summary; no URL fetched) |
+| ElevateOS | Platform + services | Unpublished [S] | Claims 800+ properties, 200k residents, 230 cities [V] | Scale, booking of services and RSVPs | Software/luxury skew [I] | https://athletechnews.com/elevateos-brings-on-site-fitness-wellness-to-luxury-living/ |
+| My Vinyasa Practice (example of local instructor vendor) | Direct, small, onsite yoga | "Flexible contracts," weekly/monthly; no prices [S][V] | Residential properties | Cheap, flexible [V] | Single modality, not a calendar/reporting service; shows per-modality local vendors exist | https://www.myvinyasapractice.com/residential-wellness-program/ |
+| Resident-engagement apps (Cove, NYC developer tenant apps incl. Mindbody integration) | Indirect, software | Unpublished | Big landlords/developers (Gotham Org "Qampa") [S] | Event RSVP, class sign-up, amenity booking | Software only; no one delivers content/instructors; needs adoption | https://apps.apple.com/ca/app/cove/id1479746912 ; https://www.cityrealty.com/nyc/market-insight/rental-building-offers/midtown-west/qampa-ben-picket-gotham-organization-tech-forward-approach-improving-luxury-rental-living/72826 |
+| Large managing agents' in-house/alt programming (e.g. FirstService Residential NY) | Indirect, in-house/agent | Bundled in management fee [I] | NYC condo/co-op managed buildings | Existing relationship with boards | Programming a side offering [I]; capacity limited | https://www.fsresidential.com/new-york/news-events/articles-and-news/alternative-amenity-programming-for-residential-bu/ |
+| In-building gym operators (Life Time One Wall St, Exhale at Manhattan House) | Indirect, premium | Bundled in luxury common charges [S] | Luxury new-dev only | Brand | Irrelevant to 50-300 unit mid-market | https://www.cityrealty.com/nyc/market-insight/features/future-nyc/top-10-nyc-condos-best-yoga-amenities/63484 |
+| Freelance instructors / studios / ClassPass-style, Eventbrite | Indirect, DIY | Per class (no NYC rate found; do not use .edu.br $100-500 amenity-fee claim, unreliable) | Manager books ad hoc | Cheap, local | Manager time, COI, no reporting, inconsistent | n/a |
+| Peloton business / equipment makers | Adjacent hardware | Hardware | Developers | Brand | Not programming | https://business.onepeloton.com/blog/multi-family-residential-building-wellness-amenities |
+| Do-nothing (gym sits underused; boards rely on common charges) | Status quo | $0 | Default for small buildings | No effort or liability | Underuse per vendor columns [V] | https://nerej.com/the-next-evolution-of-residential-amenities-turning-wellness-into-a-measurable-asset |
+
+### Gaps (inference unless noted)
+1. Price/size floor: all direct vendors sell to portfolios or per-unit contracts; no evidence anyone targets single 50-300 unit NYC buildings (absence of evidence from search snippets, not proof).
+2. Opaque pricing everywhere, so a published flat price is itself a differentiator.
+3. Fragmented: apps without content, instructors without reporting, so a "calendar + vetted instructors + one invoice + monthly report" package is unfilled at small scale.
+4. Buyer friction: COI/insurance, board approval, managing-agent gatekeeping.
+
+### Wedge
+Flat-price "done-for-you monthly wellness calendar" for single 50-300 unit NYC rental/condo/co-op buildings, sold to the managing agent or board: 2-4 education-only events a month (sleep, stress, nutrition, healthy-aging talks led by the founder), plus pass-through local instructors, one invoice and a one-page monthly engagement report. AI drafts calendars, flyers, RSVP emails and reports, so delivery is mostly the founder's live hours. Start with one sub-segment (e.g. co-ops/condos with 55+ residents, or mid-size rentals with an unused lounge) to keep content narrow. Wedge is thin: it is a service, not a product, so margin and scale are limited.
+
+### Crowding risk
+Confirmed: several funded or corporate-backed players (Elite/ResiLife, Strive, Torch/Valet Living, ElevateOS) with apps and white-label staffing. Inference: they could drop their minimums to serve small buildings, but small-building CAC is poor for them. Big-platform risk (Google/OpenAI) is low because delivery is in-person; resident-app vendors adding "marketplace" features is moderate. Large managing agents could bundle this. Overall: contested-with-gap.
 
 ## Business model candidates
 $400-900/month retainer for 4 events/month, instructors pass-through. First 30 days at $0: free pilot talk in 2 buildings (via a manager contact), email 60 NYC managers/co-op boards, capture price quotes.
@@ -33,9 +58,15 @@ $400-900/month retainer for 4 events/month, instructors pass-through. First 30 d
 Delivery 6-10 hrs/month/building plus instructor costs; margin 40-60% on service, higher on content; time to $5k MRR about 8-10 buildings.
 
 ## Scorecard
-Not scored.
+Overall not scored (ranker). Draft by Competitor Analyst:
+- Criterion 5 (AI leverage/margin): **2** (draft). AI helps with calendars, flyers, reports and content drafting, but delivery is live in-person hours plus instructor pass-through; the unit-economics assumption is 40-60% margin, below the 70% bar. Evidence: assumption, no independent pricing.
+- Criterion 8 (defensibility): **2** (draft). Weak switching costs; possible compounding from local instructor roster, building-level engagement data and managing-agent referrals. Competitors have apps and scale; evidence limited to vendor pages (links in table).
+
+COMPETITION: contested-with-gap
 
 ## Risks & red-team notes
+- Crowding: funded/corporate vendors (Elite/ResiLife, Strive, Torch/Valet Living, ElevateOS) could move down-market; managing agents may bundle programming. Gap claim rests on search snippets, not reviews or pricing; validate by asking 5 managers who delivers programming today.
+- Evidence gaps: no reviews, traffic or prices captured for any competitor.
 Building insurance/COI demands for instructors; board approval cycles slow; "wellness" claims must be education only (no diagnosis, no screenings without clearance); gym equipment issues out of scope; NYC co-op/condo boards meet monthly.
 
 ## Cheapest next experiment
@@ -43,3 +74,4 @@ Email 50 NYC building managers a one-page event calendar sample; pass = 3 replie
 
 ## Change log
 - 2026-11-27: created from scout run.
+- 2026-11-27: competitor-analyst added competitors table, gaps, wedge, crowding risk, draft scores 5 and 8, verdict contested-with-gap.
