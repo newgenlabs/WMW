@@ -1,0 +1,5 @@
+sample.csv
+report/
+__pycache__/
+*.export.csv
+data/
