@@ -24,6 +24,15 @@ Use as many as you have:
 `video_id, url, creator, product, category, caption, transcript, posted, duration, views, likes, comments,
 shares, units_sold, price, gmv, is_affiliate, ai_label, ai_manual`
 
+Optional columns that fill in the cards:
+
+- `gmv_history`: daily GMV, `2026-12-13:1200;2026-12-14:900`. Needed for the chart, recent GMV, change and spike.
+- `affiliate_earn` (per sale), or `commission_rate` with `price`.
+- `saves`, `creator_name`, and `thumbnail`, `product_image`, `avatar` (https image links).
+- `saturation` (0-100). If absent, it is the share of creators in your files who promote the same product.
+
+Images load from their host when you open the report.
+
 ## How it decides
 
 - **Affiliate:** the `is_affiliate` column if present; otherwise signals such as `#ad`, `#affiliate`,

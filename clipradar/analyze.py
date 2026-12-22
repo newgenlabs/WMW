@@ -18,7 +18,7 @@ from report import write_html
 ALIASES = {
     "id": ["videoid", "id", "awemeid"],
     "url": ["url", "videourl", "videolink", "link", "tiktokurl"],
-    "creator": ["creator", "creatorname", "author", "username", "handle"],
+    "creator": ["creator", "author", "username", "handle"],
     "product": ["product", "productname", "producttitle"],
     "category": ["category", "productcategory"],
     "caption": ["caption", "description", "videodescription", "title", "videotitle"],
@@ -35,8 +35,18 @@ ALIASES = {
     "affiliate": ["isaffiliate", "affiliate"],
     "ai_label": ["ailabel", "aigcflag", "isaigc", "aigenerated", "platformailabel"],
     "ai_manual": ["aimanual", "aireviewed"],
+    "saves": ["saves", "bookmarks", "collectcount", "favorites"],
+    "earn": ["affiliateearn", "commissionpersale", "earnpersale", "commission"],
+    "commission_rate": ["commissionrate"],
+    "saturation": ["saturation"],
+    "history": ["gmvhistory", "dailygmv"],
+    "thumbnail": ["thumbnail", "thumbnailurl", "cover", "coverurl"],
+    "product_image": ["productimage", "productimageurl"],
+    "avatar": ["avatar", "avatarurl", "creatoravatar"],
+    "creator_name": ["creatorname", "nickname", "displayname"],
 }
-NUMBERS = ["duration", "views", "likes", "comments", "shares", "units", "gmv", "price"]
+NUMBERS = ["duration", "views", "likes", "comments", "shares", "units", "gmv", "price",
+           "saves", "earn", "commission_rate", "saturation"]
 
 AFFILIATE_SIGNALS = re.compile(
     r"#(ad|affiliate|sponsored|tiktokshopaffiliate|tiktokaffiliate|commissionearned)\b"
@@ -91,6 +101,35 @@ def date(value):
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
+def history(value):
+    """Daily GMV as {"2026-12-13": 1200} or "2026-12-13:1200;2026-12-14:900" -> sorted pairs."""
+    if isinstance(value, str) and value.strip().startswith("{"):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return []
+    if not isinstance(value, dict):
+        value = dict(part.split(":", 1) for part in str(value or "").split(";") if ":" in part)
+    days = {}
+    for day, amount in value.items():
+        parsed, amount = date(str(day).strip()), number(amount)
+        if parsed and amount is not None:
+            days[parsed.date().isoformat()] = amount
+    return sorted(days.items())
+
+
+def saturate(videos):
+    """Where the data has none: share of all loaded creators who promote the same product."""
+    creators = {v["creator"] for v in videos if v["creator"]}
+    promoting = defaultdict(set)
+    for v in videos:
+        if v["product"] and v["creator"]:
+            promoting[v["product"]].add(v["creator"])
+    for v in videos:
+        if v["saturation"] is None and v["product"] in promoting:
+            v["saturation"] = 100 * len(promoting[v["product"]]) / len(creators)
+
+
 def read_rows(path):
     path = Path(path)
     if path.suffix.lower() == ".json":
@@ -109,9 +148,14 @@ def normalize(row):
         video[field] = next((lookup[n] for n in names if lookup.get(n) not in (None, "")), None)
     for field in NUMBERS:
         video[field] = number(video[field])
-    for field in ("url", "creator", "product", "category", "caption", "transcript", "id"):
+    for field in ("url", "creator", "product", "category", "caption", "transcript", "id",
+                  "thumbnail", "product_image", "avatar", "creator_name"):
         video[field] = str(video[field] or "").strip()
     video["posted"] = date(video["posted"])
+    video["history"] = history(video["history"])
+    if video["earn"] is None and video["price"] is not None and video["commission_rate"] is not None:
+        rate = video["commission_rate"]  # 0.15 and 15 both mean 15%
+        video["earn"] = video["price"] * (rate / 100 if rate > 1 else rate)
     if video["gmv"] is None and video["units"] is not None and video["price"] is not None:
         video["gmv"] = video["units"] * video["price"]
     return video
@@ -217,6 +261,7 @@ def analyze(rows, as_of=None):
     dates = [v["posted"] for v in videos if v["posted"]]
     as_of = as_of or (max(dates) if dates else datetime.now(timezone.utc))
     score(videos, as_of)
+    saturate(videos)
     videos.sort(key=lambda v: (-v["score"], -(v["gmv"] or 0), v["id"]))
 
     top = videos[:max(len(videos) // 10, 1)] if videos else []
@@ -268,7 +313,7 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     write_html(result, out / "index.html", args.sample_data)
     fields = ["score", "ai", "creator", "product", "category", "views", "gmv", "gmv_per_1k",
-              "engagement", "velocity", "hook_type", "hook", "affiliate_reason", "url", "id"]
+              "engagement", "velocity", "saturation", "earn", "hook_type", "hook", "affiliate_reason", "url", "id"]
     with (out / "ranked.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fields, extrasaction="ignore")
         writer.writeheader()

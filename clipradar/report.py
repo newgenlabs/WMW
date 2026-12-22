@@ -1,31 +1,11 @@
 """Build the single-file HTML dashboard. All data values are escaped: exports are untrusted."""
+import hashlib
+import json
+from datetime import date
 from html import escape
+from pathlib import Path
 
-CSS = """
-body{font:14px/1.45 system-ui,sans-serif;margin:0;background:#f6f6f8;color:#17171c}
-main{max-width:1200px;margin:auto;padding:24px}h1{margin:0}h2{margin:32px 0 8px;font-size:17px}
-.note{color:#5d5d68}.warn{background:#fff3cd;border:1px solid #e8cf73;padding:10px;border-radius:8px}
-.wrap{overflow-x:auto;background:#fff;border:1px solid #e3e3e8;border-radius:10px}
-table{border-collapse:collapse;width:100%}th,td{padding:7px 10px;border-bottom:1px solid #eee;text-align:right;vertical-align:top}
-th{cursor:pointer;background:#fafafa;white-space:nowrap}td.t,th.t{text-align:left}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}input,select{font:inherit;padding:6px 8px}
-details{max-width:340px}
-@media(prefers-color-scheme:dark){body{background:#111115;color:#eee}.wrap,th{background:#1b1b21;border-color:#33333c}
-th,td{border-color:#2c2c34}.note{color:#a6a6b0}.warn{background:#3b3214;border-color:#6b5a20}a{color:#8ab4ff}}
-"""
-
-JS = """
-const table=document.getElementById('videos'),body=table.tBodies[0];
-const search=document.getElementById('q'),ai=document.getElementById('ai');
-function filter(){for(const r of body.rows)r.hidden=!(r.textContent.toLowerCase().includes(search.value.toLowerCase())
-&&(!ai.value||(ai.value==='ai')===(r.dataset.ai==='1')))}
-search.oninput=ai.onchange=filter;
-for(const t of document.querySelectorAll('table'))[...t.tHead.rows[0].cells].forEach((th,i)=>th.onclick=()=>{
-const dir=th.dataset.dir==='-1'?1:-1;th.dataset.dir=dir;
-const val=r=>r.cells[i].dataset.v??r.cells[i].textContent;
-[...t.tBodies[0].rows].sort((a,b)=>{const x=val(a),y=val(b);
-return dir*((x!==''&&y!==''&&!isNaN(x)&&!isNaN(y))?x-y:x.localeCompare(y))}).forEach(r=>t.tBodies[0].append(r))});
-"""
+HERE = Path(__file__).parent
 
 
 def num(value, kind="count"):
@@ -40,77 +20,150 @@ def num(value, kind="count"):
     return f"{money}{value:,.0f}" if value >= 100 or value == int(value) else f"{money}{value:.2f}"
 
 
-def cell(value, kind="count"):
-    if kind == "text":
-        return f'<td class="t">{escape(str(value))}</td>'
-    return f'<td data-v="{"" if value is None else value}">{num(value, kind)}</td>'
+def icon(name):
+    return f'<svg class="i" aria-hidden="true"><use href="#{name}"/></svg>'
 
 
-def table(headers, rows, attrs=""):
-    head = "".join(f'<th{" class=t" if t else ""}>{escape(h)}</th>' for h, t in headers)
-    return f'<div class="wrap"><table {attrs}><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+def image(url, cls, fallback=""):
+    if url.startswith("https://"):
+        return (f'<img class="{cls}" src="{escape(url)}" alt="" loading="lazy" '
+                'referrerpolicy="no-referrer">')
+    return f'<span class="{cls} ph">{escape(fallback[:1].upper())}</span>'
+
+
+def tiktok_url(url):
+    ok = url.startswith(("https://www.tiktok.com/", "https://tiktok.com/", "https://vm.tiktok.com/"))
+    return url if ok else ""
+
+
+def info(text):
+    return f'<button class="info" data-tip="{escape(text)}" aria-label="{escape(text)}">{icon("info")}</button>'
+
+
+def point(day, cls=""):
+    when = date.fromisoformat(day[0])
+    return f'<div><span class="muted">{when:%b} {when.day}</span><b class="{cls}">{num(day[1], "money")}</b></div>'
+
+
+def sales_panel(v):
+    saturation = v["saturation"]
+    width = 0 if saturation is None else min(max(saturation, 0), 100)
+    out = (f'<div class="row">Saturation {info("From your data, or the share of loaded creators promoting this product.")}'
+           f'<b class="end">{"–" if saturation is None else f"{saturation:.0f}%"}</b></div>'
+           f'<div class="bar"><i style="width:{width:.0f}%"></i></div>')
+    days = v["history"]
+    if not days:
+        return (out + f'<div class="row">GMV {info("Total GMV from your data.")}</div>'
+                f'<div class="gmv">{num(v["gmv"], "money")}</div>'
+                '<p class="empty">No daily GMV history in your data</p>')
+    recent = days[-7:]
+    change = ""
+    if len(days) > 1 and days[-2][1]:
+        delta = days[-1][1] / days[-2][1] - 1
+        change = (f'<span class="chip {"down" if delta < 0 else "up"}">{"↘" if delta < 0 else "↗"} '
+                  f'{abs(delta):.1%}</span><span class="muted">1 day</span>')
+    window = days[-14:]
+    rise, before, after = max(((b[1] / a[1] - 1, a, b) for a, b in zip(window, window[1:]) if a[1]),
+                              default=(0, None, None))
+    spiked = rise >= .25
+    out += (f'<div class="row">Est. {len(recent)}D GMV {info("Sum of the newest daily GMV values in your data.")}</div>'
+            f'<div class="row"><span class="gmv">{num(sum(a for _, a in recent), "money")}</span>{change}</div>'
+            + (f'<div class="move">{point(before)}<span>→</span>{point(after, "amber")}</div>' if spiked else "")
+            + f'<div class="chart" data-days="{escape(json.dumps(days))}" data-spike="{after[0] if spiked else ""}"></div>'
+              '<div class="ranges">'
+            + "".join(f'<button data-n="{n}"{" class=on" if n == 14 else ""}>{label}</button>'
+                      for n, label in ((7, "7D"), (14, "14D"), (0, "All"))) + "</div>")
+    if spiked:
+        out += (f'<div class="spike">↗ Recent GMV spike · <b>+{rise:.0%}</b>'
+                f'{info("Largest day-over-day rise in the last 14 days of your data.")}</div>')
+    return out
+
+
+def stat_list(rows):
+    return "<dl>" + "".join(f"<dt>{escape(k)}</dt><dd>{escape(str(v))}</dd>" for k, v in rows) + "</dl>"
+
+
+def card(rank, v):
+    url = tiktok_url(v["url"])
+    product = v["product"] or v["caption"][:50] or v["id"]
+    handle = v["creator"] if v["creator"].startswith("@") or not v["creator"] else "@" + v["creator"]
+    name = v["creator_name"] or v["creator"].lstrip("@") or "Unknown creator"
+    tags = [w for w in v["caption"].split() if w.startswith("#")]
+    caption = " ".join(w for w in v["caption"].split() if not w.startswith("#"))
+    ai = v["ai"] != "not flagged"
+    posted = f'{v["posted"]:%b %d, %Y}' if v["posted"] else "Date unknown"
+    breakdown = ""
+    if v.get("breakdown"):
+        breakdown = "<details><summary>AI breakdown</summary>" + stat_list(
+            (k.replace("_", " ").title(), x) for k, x in v["breakdown"].items()) + "</details>"
+    link = (f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer" title="Open on TikTok">{icon("open")}</a>'
+            if url else f'<span class="off" title="No TikTok link in data">{icon("open")}</span>')
+    search = " ".join((product, name, handle, v["caption"], v["hook"], v["category"])).lower()
+    copy_link = (f'<button class="tools copy" data-copy="{escape(url)}" title="Copy link">{icon("tool")}</button>'
+                 if url else f'<span class="tools off" title="No TikTok link in data">{icon("tool")}</span>')
+    return f"""<article class="card" data-id="{hashlib.sha256(v["id"].encode()).hexdigest()[:16]}" data-ai="{int(ai)}" data-search="{escape(search)}"
+ data-score="{v["score"]}" data-gmv="{v["gmv"] or 0}" data-views="{v["views"] or 0}">
+<div class="media">{image(v["thumbnail"], "thumb", product)}<span class="rank">#{rank} · {v["score"]:.0f}</span>
+{f'<span class="aitag">{escape(v["ai"])}</span>' if ai else ""}</div>
+<div class="dark"><div class="product">{image(v["product_image"], "pimg", product)}<div><div class="title">{escape(product)}</div>
+<div class="muted">Affiliate earn <b class="green">{num(v["earn"], "money")}</b></div></div></div>{sales_panel(v)}</div>
+<div class="actions">{link}<button class="copy" data-copy="{escape(v["hook"])}" title="Copy hook">{icon("quote")}</button>
+<button class="save" title="Save" aria-pressed="false">{icon("mark")}</button>
+{copy_link}</div>
+<div class="pane info-pane"><div class="creator">{image(v["avatar"], "avatar", name.lstrip("@"))}<div><b>{escape(name)}</b>
+<div class="muted">{escape(handle)}</div></div></div>
+<p class="{"" if caption else "muted none"}">{escape(caption) or "No caption"}</p>
+<p class="muted">{icon("cal")} {posted}</p><div class="tags">{"".join(f"<span>{escape(t)}</span>" for t in tags[:6])}</div></div>
+<div class="pane product-pane" hidden>{stat_list([("Product", product), ("Category", v["category"] or "–"),
+    ("Price", num(v["price"], "money")), ("Earn per sale", num(v["earn"], "money")), ("Units sold", num(v["units"])),
+    ("Total GMV", num(v["gmv"], "money"))])}</div>
+<div class="pane stats-pane" hidden>{stat_list([("Score", v["score"]), ("GMV / 1K views", num(v["gmv_per_1k"], "money")),
+    ("Engagement", num(v["engagement"], "pct")), ("Views / day", num(v["velocity"])), ("Shares", num(v["shares"])),
+    ("AI status", v["ai"]), ("Hook", f'{v["hook_type"]}: {v["hook"]}')])}{breakdown}</div>
+<div class="counts"><b>{num(v["views"])}</b> views<div>{icon("heart")} {num(v["likes"])} {icon("chat")} {num(v["comments"])}
+ {icon("flag")} {num(v["saves"])}</div></div>
+<div class="tabs"><button class="on" data-pane="info">Info</button><button data-pane="product">Product</button>
+<button data-pane="stats">Stats</button></div></article>"""
+
+
+def table(headers, rows):
+    head = "".join(f"<th>{escape(h)}</th>" for h in headers)
+    body = "".join("<tr>" + "".join(f"<td>{escape(str(c))}</td>" for c in row) + "</tr>" for row in rows)
+    return f'<div class="wrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def group_table(title, rows):
     if not rows:
         return ""
-    headers = [(title, True), ("Videos", False), ("Median views", False), ("Median GMV", False),
-               ("Median GMV / 1K views", False), ("Median engagement", False)]
-    body = ["<tr>" + cell(r["name"], "text") + cell(r["videos"]) + cell(r["median_views"])
-            + cell(r["median_gmv"], "money") + cell(r["median_gmv_per_1k"], "money")
-            + cell(r["median_engagement"], "pct") + "</tr>" for r in rows]
-    return f"<h2>By {escape(title.lower())}</h2>" + table(headers, body)
-
-
-def video_row(rank, v):
-    url = v["url"]
-    name = escape(v["product"] or v["caption"][:60] or v["id"])
-    if url.startswith(("https://www.tiktok.com/", "https://tiktok.com/", "https://vm.tiktok.com/")):
-        name = f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{name}</a>'
-    detail = f'<b>{escape(v["hook_type"])}</b>: {escape(v["hook"])}'
-    if v.get("breakdown"):
-        items = "".join(f"<p><b>{escape(k.replace('_', ' ').title())}:</b> {escape(str(x))}</p>"
-                        for k, x in v["breakdown"].items())
-        detail += f"<details><summary>AI breakdown</summary>{items}</details>"
-    flagged = "0" if v["ai"] == "not flagged" else "1"
-    return (f'<tr data-ai="{flagged}">' + cell(rank) + cell(v["score"]) + f'<td class="t">{name}<br>'
-            f'<span class="note">{escape(v["creator"])}</span></td>' + cell(v["ai"], "text")
-            + cell(v["views"]) + cell(v["gmv"], "money") + cell(v["gmv_per_1k"], "money")
-            + cell(v["engagement"], "pct") + cell(v["velocity"]) + f'<td class="t">{detail}</td></tr>')
+    return f"<h3>By {escape(title.lower())}</h3>" + table(
+        [title, "Videos", "Median views", "Median GMV", "GMV / 1K views", "Engagement"],
+        [(r["name"], r["videos"], num(r["median_views"]), num(r["median_gmv"], "money"),
+          num(r["median_gmv_per_1k"], "money"), num(r["median_engagement"], "pct")) for r in rows])
 
 
 def write_html(result, path, synthetic=False):
     videos = result["videos"]
+    shown = videos[:200]
     banner = ('<p class="warn"><b>SYNTHETIC SAMPLE DATA.</b> Every creator, product and number is '
               "made up. It says nothing about TikTok.</p>") if synthetic else ""
-    headers = [("#", False), ("Score", False), ("Video", True), ("AI status", True), ("Views", False),
-               ("GMV", False), ("GMV / 1K", False), ("Engagement", False), ("Views / day", False),
-               ("Hook", True)]
-    shown = videos[:500]
-    share_rows = ["<tr>" + cell(r["trait"], "text") + cell(r["top"], "pct") + cell(r["all"], "pct") + "</tr>"
-                  for r in result["shares"]]
-    tags = " ".join(f"{escape(t)} ({n})" for t, n in result["hashtags"]) or "none"
-    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>ClipRadar report</title><style>{CSS}</style></head><body><main>
-<h1>ClipRadar</h1><p class="note">{len(videos)} affiliate videos, as of {result["as_of"]:%Y-%m-%d}.
-{result["excluded"]} non-affiliate excluded, {result["duplicates"]} duplicates merged.
-Covers only the files you loaded, not all of TikTok.</p>{banner}
-<h2>Top videos{" (first 500)" if len(videos) > 500 else ""}</h2>
-<div class="controls"><input id="q" type="search" placeholder="Filter by creator, product, hook">
-<select id="ai"><option value="">All videos</option><option value="ai">AI flagged</option>
-<option value="other">Not flagged</option></select></div>
-{table(headers, [video_row(i, v) for i, v in enumerate(shown, 1)], 'id="videos"')}
-<p class="note">Score (0-100) is a weighted percentile rank: GMV 40%, GMV per 1K views 20%, views per day 20%,
-engagement 20%. Missing metrics are left out and the rest reweighted. "Not flagged" means no AI evidence was
-found, not that a person made the video.</p>
-{group_table("AI status", result["ai_compare"])}
-<h2>What the top {result["top_count"]} have in common</h2>
-{table([("Trait", True), ("Share of top 10%", False), ("Share of all", False)], share_rows)}
-<p class="note">Correlation only. Small groups swing widely; check the video counts below.<br>
-Hashtags in the top 10%: {tags}</p>
-{group_table("Hook type", result["hooks"])}{group_table("Length", result["lengths"])}
-{group_table("Category", result["categories"])}{group_table("Product", result["products"])}
-{group_table("Creator", result["creators"])}
-</main><script>{JS}</script></body></html>"""
-    path.write_text(html, encoding="utf-8")
+    insights = (
+        f'<h3>What the top {result["top_count"]} have in common</h3>'
+        + table(["Trait", "Share of top 10%", "Share of all"],
+                [(r["trait"], num(r["top"], "pct"), num(r["all"], "pct")) for r in result["shares"]])
+        + '<p class="muted">Correlation only. Small groups swing widely.<br>Top hashtags: '
+        + (escape(" ".join(f"{t} ({n})" for t, n in result["hashtags"])) or "none") + "</p>"
+        + "".join(group_table(t, result[k]) for t, k in (
+            ("AI status", "ai_compare"), ("Hook type", "hooks"), ("Length", "lengths"),
+            ("Category", "categories"), ("Product", "products"), ("Creator", "creators"))))
+    template = (HERE / "board.html").read_text(encoding="utf-8")
+    parts = {
+        "banner": banner,
+        "summary": (f'{len(videos)} affiliate videos as of {result["as_of"]:%b %d, %Y}'
+                    + (f", showing the top {len(shown)}" if len(videos) > len(shown) else "")
+                    + f'. {result["excluded"]} non-affiliate excluded, {result["duplicates"]} duplicates merged.'),
+        "cards": "".join(card(i, v) for i, v in enumerate(shown, 1)),
+        "insights": insights,
+    }
+    # split once so that placeholder-like text inside the data is never substituted
+    pieces = template.split("%%")
+    path.write_text("".join(parts[p] if i % 2 else p for i, p in enumerate(pieces)), encoding="utf-8")

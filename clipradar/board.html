@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>ClipRadar board</title>
+<style>
+:root{--bg:#f4f4f6;--card:#fff;--fg:#16161a;--muted:#6d6d76;--line:#e6e6ea;--soft:#f1f1f4;--blue:#2140ad}
+:root[data-theme=dark]{--bg:#0f0f12;--card:#1a1a1f;--fg:#f0f0f3;--muted:#9a9aa4;--line:#2e2e36;--soft:#25252c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.45 Inter,-apple-system,system-ui,sans-serif;padding:0 8px 110px}
+button,input,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}
+.i{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--muted)}.green{color:#52c98f}
+header,nav{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 4px 20px #0002;border-radius:26px;z-index:5;max-width:1200px;margin:auto}
+header{position:sticky;top:8px;display:flex;align-items:center;padding:10px 12px 10px 20px;margin-top:8px}
+.logo{display:flex;align-items:center;gap:6px;font-size:21px;letter-spacing:-.5px}.logo svg{width:30px;height:30px;color:var(--blue)}
+.pill{margin-left:auto;display:flex;gap:18px;background:var(--soft);border-radius:18px;padding:10px 16px;font-size:18px}
+main{max-width:1200px;margin:auto}.warn{background:#fff3cd;color:#4a3b00;padding:9px 12px;border-radius:12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.filters input,.filters select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;flex:1;min-width:120px}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr))}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.media{position:relative;aspect-ratio:3/4;background:#222}.thumb{width:100%;height:100%;object-fit:cover}
+.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#3a4a7a,#1c1c28);color:#fff9;font-weight:700}
+.thumb.ph{font-size:56px}.rank,.aitag{position:absolute;top:8px;background:#000a;color:#fff;border-radius:9px;padding:2px 8px;font-size:11px;font-weight:600}
+.rank{left:8px}.aitag{right:8px;top:auto;bottom:8px;background:#6d3fd1}
+.dark{background:#0b0b0e;color:#f4f4f6;padding:12px}.dark .muted{color:#a5a5ae}
+.product{display:flex;gap:8px;align-items:center}.pimg{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none}
+.product>div,.creator>div{min-width:0}.title,.creator b,.creator .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.title{font-weight:600;font-size:14px}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}.end{margin-left:auto}
+.info{color:#8b8b95;line-height:0}
+.bar{height:6px;border-radius:3px;background:#34343c;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:#5fd39c}
+.gmv{font-size:21px;font-weight:700;color:#7fe0b0}
+.chip{border-radius:7px;padding:1px 6px;margin-left:auto;font-size:12px}.down{background:#3a1d22;color:#ff9a9a}.up{background:#14331f;color:#7fe0b0}
+.move{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.move div{display:flex;flex-direction:column}.move div:last-child{text-align:right}.amber{color:#f2c14e}
+.chart{position:relative;margin-top:8px;touch-action:pan-y}.chart svg{display:block;width:100%;overflow:visible}.chart text{fill:#a5a5ae;font-size:10px}
+.tip{position:absolute;top:30%;background:#1d1d23;border:1px solid #3a3a43;border-radius:10px;padding:5px 9px;white-space:nowrap;pointer-events:none}
+.ranges{display:flex;justify-content:flex-end;gap:16px;margin-top:4px}.ranges button{color:#a5a5ae;padding-bottom:3px;border-bottom:2px solid transparent}.ranges .on{color:#fff;border-color:#fff}
+.spike{display:flex;gap:4px;align-items:center;flex-wrap:wrap;background:#0f2430;color:#bfe6f5;border-radius:11px;padding:9px 10px;margin-top:10px}
+.empty{color:#a5a5ae;border:1px dashed #34343c;border-radius:10px;padding:18px 8px;text-align:center}
+.actions{display:flex;gap:5px;margin:10px;padding:5px;background:var(--soft);border-radius:16px}
+.actions>*{flex:1;display:flex;justify-content:center;padding:8px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--fg);font-size:15px}
+.actions .tools{background:var(--blue);color:#fff;border-color:var(--blue)}.actions .off{opacity:.35}
+.save[aria-pressed=true]{color:var(--blue)}.save[aria-pressed=true] .i{fill:currentColor}.done{outline:2px solid #52c98f}
+.pane{flex:1;padding:0 10px;overflow-wrap:anywhere}.pane p{margin:7px 0}.none{font-style:italic}
+.creator{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 2px 8px #0001}
+.avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.tags{display:flex;gap:4px;flex-wrap:wrap}.tags span{background:#2f6bff1c;color:#3567e0;border-radius:8px;padding:3px 8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin:0}dt{color:var(--muted)}dd{margin:0;text-align:right}
+.counts{margin:10px 10px 8px;border-top:1px solid var(--line);padding-top:10px}.counts>b{font-size:16px}
+.counts div{margin-top:5px;white-space:nowrap}.counts svg{fill:currentColor;stroke:none}
+.counts svg:nth-of-type(1){color:#e8434f}.counts svg:nth-of-type(2){color:#52b98a;margin-left:6px}.counts svg:nth-of-type(3){color:#ee7b2f;margin-left:6px}
+.tabs{display:flex;margin:0 10px 10px;background:var(--soft);border-radius:14px;padding:4px}
+.tabs button{flex:1;padding:6px 0;border-radius:11px;color:var(--muted)}.tabs .on{background:var(--card);color:var(--fg);box-shadow:0 1px 5px #0002}
+nav{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;padding:8px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 14px;border-radius:16px;border:1px solid transparent}
+nav .i{width:22px;height:22px}nav .on{color:var(--blue);border-color:var(--line);background:var(--card)}
+#insights h3{margin:20px 0 6px}.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;max-width:340px}
+</style></head><body>
+<svg style="display:none">
+<symbol id="radar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m17 17 4 4M11 7v4l3 2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path d="M5 6h5v6c0 3-2 5-4 6M5 6v6h5M14 6h5v6c0 3-2 5-4 6M14 6v6h5"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+<symbol id="tool" viewBox="0 0 24 24"><path d="M3 9h18v10H3zM8 9V6h8v3M3 14h18M9 13v3M15 13v3"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M12 3a9 8.5 0 1 1-4 16l-5 2 2-5A8.500 8.500 0 0 1 12 3z"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-7"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .900-1 1.700M12 17v.01"/></symbol>
+</svg>
+<header><span class="logo"><svg class="i"><use href="#radar"/></svg><span>Clip<b>Radar</b></span></span>
+<div class="pill"><button id="theme" title="Light or dark"><svg class="i"><use href="#screen"/></svg></button>
+<button id="help" title="Help"><svg class="i"><use href="#help"/></svg></button></div></header>
+<main>%%banner%%<p class="muted">%%summary%%</p>
+<section id="board"><div class="filters" id="filters"><input id="q" type="search" placeholder="Search" aria-label="Search creator, product, hook">
+<select id="ai"><option value="">All videos</option><option value="1">AI flagged</option><option value="0">Not flagged</option></select>
+<select id="sort"><option value="score">Top score</option><option value="gmv">Top GMV</option><option value="views">Most views</option></select>
+<select id="saved"><option value="">Saved and unsaved</option><option value="1">Saved only</option></select></div>
+<div class="grid" id="grid">%%cards%%</div><p id="nothing" class="muted" hidden>No videos match.</p></section>
+<section id="insights" hidden>%%insights%%</section></main>
+<nav><button id="top" class="on"><svg class="i"><use href="#up"/></svg>Top</button>
+<button id="discover"><svg class="i"><use href="#compass"/></svg>Discover</button>
+<button id="stats"><svg class="i"><use href="#chart"/></svg>Insights</button></nav>
+<dialog id="dialog"><p id="message"></p><form method="dialog"><button><b>Close</b></button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const say=t=>{$('#message').textContent=t;$('#dialog').showModal()};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const saved=new Set(store.get('clipradar.saved',[]));
+const cards=$$('.card');
+for(const c of cards)c.querySelector('.save').setAttribute('aria-pressed',saved.has(c.dataset.id));
+
+function apply(){
+  const q=$('#q').value.toLowerCase(),ai=$('#ai').value,only=$('#saved').value,key=$('#sort').value;
+  let shown=0;
+  for(const c of [...cards].sort((a,b)=>b.dataset[key]-a.dataset[key])){
+    c.hidden=!(c.dataset.search.includes(q)&&(!ai||c.dataset.ai===ai)&&(!only||saved.has(c.dataset.id)));
+    shown+=!c.hidden;$('#grid').append(c);
+  }
+  $('#nothing').hidden=shown>0;
+}
+for(const id of ['q','ai','sort','saved'])$('#'+id).oninput=apply;
+
+const money=n=>'$'+(n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n));
+const day=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+function draw(el,count){
+  const days=JSON.parse(el.dataset.days).slice(-count); // slice(-0) keeps everything
+  const max=Math.max(...days.map(d=>d[1]),1)*1.15,W=200,H=92,L=38;
+  const x=i=>L+(days.length>1?i*(W-L-4)/(days.length-1):(W-L)/2),y=v=>H-6-v/max*(H-12);
+  const line=days.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(d[1]).toFixed(1)).join('');
+  const grid=[.8,.4].map(f=>`<path d="M${L} ${y(max*f)}H${W}" stroke="#2c2c34"/><text x="0" y="${y(max*f)+3}">${money(max*f)}</text>`).join('');
+  const last=days.length-1,s=days.findIndex(d=>d[0]===el.dataset.spike);
+  const hot=s>0?`<path d="M${x(s-1)} ${y(days[s-1][1])}L${x(s)} ${y(days[s][1])}" stroke="#f2c14e" stroke-width="3"/>`
+    +[s-1,s].map(i=>`<circle cx="${x(i)}" cy="${y(days[i][1])}" r="3" fill="#5fd39c"/>`).join(''):'';
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H+14}">${grid}<path d="${line}L${x(last)} ${H}L${x(0)} ${H}Z" fill="#5fd39c22"/>
+<path d="${line}" fill="none" stroke="#5fd39c" stroke-width="2"/>${hot}<circle cx="${x(last)}" cy="${y(days[last][1])}" r="3" fill="#5fd39c"/>
+<text x="${L}" y="${H+12}">${day(days[0][0])}</text><text x="${W}" y="${H+12}" text-anchor="end">${day(days[last][0])}</text>
+<circle class="dot" r="4" fill="#5fd39c" stroke="#fff" visibility="hidden"/></svg><div class="tip" hidden></div>`;
+  const svg=el.firstChild,dot=el.querySelector('.dot'),tip=el.querySelector('.tip');
+  const move=e=>{
+    const box=svg.getBoundingClientRect(),px=(e.clientX-box.left)*W/box.width;
+    const i=Math.max(0,Math.min(last,Math.round((px-L)/((W-L-4)/(last||1)))));
+    dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(days[i][1]));dot.setAttribute('visibility','visible');
+    tip.hidden=false;tip.textContent=day(days[i][0])+' · $'+days[i][1].toLocaleString('en-US');
+    tip.style.left=Math.max(0,Math.min(box.width-tip.offsetWidth,x(i)*box.width/W-tip.offsetWidth/2))+'px';
+  };
+  svg.onpointermove=svg.onpointerdown=move;
+  svg.onpointerleave=()=>{tip.hidden=true;dot.setAttribute('visibility','hidden')};
+}
+for(const el of $$('.chart'))draw(el,14);
+
+$('#grid').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const c=b.closest('.card');
+  if(b.dataset.tip)say(b.dataset.tip);
+  else if(b.dataset.n!==undefined){$$('.ranges button',c).forEach(o=>o.classList.toggle('on',o===b));draw(c.querySelector('.chart'),+b.dataset.n)}
+  else if(b.dataset.pane){$$('.tabs button',c).forEach(o=>o.classList.toggle('on',o===b));
+    $$('.pane',c).forEach(p=>p.hidden=!p.classList.contains(b.dataset.pane+'-pane'))}
+  else if(b.classList.contains('save')){saved.has(c.dataset.id)?saved.delete(c.dataset.id):saved.add(c.dataset.id);
+    b.setAttribute('aria-pressed',saved.has(c.dataset.id));store.set('clipradar.saved',[...saved]);apply()}
+  else if(b.classList.contains('copy'))navigator.clipboard.writeText(b.dataset.copy)
+    .then(()=>{b.classList.add('done');setTimeout(()=>b.classList.remove('done'),900)})
+    .catch(()=>say(b.dataset.copy));
+};
+
+function view(id){
+  $('#board').hidden=id==='stats';$('#insights').hidden=id!=='stats';
+  $$('nav button').forEach(b=>b.classList.toggle('on',b.id===id));
+}
+$('#top').onclick=()=>{view('top');scrollTo({top:0,behavior:'smooth'})};
+$('#discover').onclick=()=>{view('discover');scrollTo({top:0});$('#q').focus()};
+$('#stats').onclick=()=>{view('stats');scrollTo({top:0})};
+const theme=t=>document.documentElement.dataset.theme=t;
+theme(store.get('clipradar.theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);store.set('clipradar.theme',t)};
+$('#help').onclick=()=>say('Score (0-100) ranks GMV 40%, GMV per 1K views 20%, views per day 20% and engagement 20% against the videos loaded. "Not flagged" means no AI evidence was found, not that a person made the video. The board covers only your files.');
+</script></body></html>
